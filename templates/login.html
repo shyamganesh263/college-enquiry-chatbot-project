@@ -1,0 +1,358 @@
+<html>
+<head>
+    <title>Login - College Enquiry Chatbot</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-image: url('{{ url_for("static", filename="collegeimg.jpg") }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+        .page-wrapper {
+            width: 100%;
+            max-width: 1200px;
+        }
+        .college-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .college-header span {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid #111;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.6);
+            color: honeydew;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.7rem;
+        }
+        .college-subtitle {
+            margin-top: 8px;
+            font-size: 0.98rem;
+            color: #12335f;
+            font-weight: 600;
+        }
+        .login-layout {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            justify-content: flex-start;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+        .info-card {
+            flex: 1 1 60%;
+            min-width: 450px;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 15px;
+            box-shadow: 0 2px 18px rgba(34,68,130,0.12);
+            padding: 2.5em 3em;
+        }
+
+        .info-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2354a0;
+            margin-bottom: 0.5em;
+        }
+
+        .info-text {
+            font-size: 0.96rem;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .info-text b {
+            color: #2354a0;
+        }
+        
+        .welcome-logo {
+            max-width: 200%;
+            height: auto;
+            margin-top: 10px;
+            display: block;
+            border-radius: 8px;
+        }
+        .login-box {
+            flex: 1 1 35%;
+            min-width: 350px;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 2px 18px rgba(34,68,130,0.12);
+            padding: 2em 2.1em 1.8em 2.1em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow: 0 2px 6px #bcc4e0;
+            margin-bottom: 0.6em;
+        }
+
+        .login-title {
+            font-size: 1.25rem;
+            color: #2354a0;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+            margin-bottom: 0.3em;
+            text-align: center;
+        }
+
+        .login-sub {
+            color: #4265ac;
+            font-weight: 500;
+            font-size: 0.98rem;
+            margin-bottom: 1.3em;
+            text-align: center;
+        }
+
+        .login-form {
+            width: 100%;
+            display: block;
+        }
+
+        .login-form label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #23406f;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 1em;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 1em 3em 1em 1.2em;
+            margin-bottom: 0;
+            border-radius: 6px;
+            border: 1px solid #bbd5f5;
+            font-size: 1rem;
+            background: #f3faff;
+            box-sizing: border-box;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+            z-index: 15;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            transition: color 0.2s ease;
+        }
+        .password-toggle:hover {
+            color: #2354a0;
+        }
+        .password-toggle:focus {
+            outline: none;
+            color: #2354a0;
+        }
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .login-form input[type="text"]:focus,
+        .login-form input[type="password"]:focus {
+            border: 1.2px solid #71a2dd;
+            outline: none;
+            background: #fff;
+        }
+
+        .login-form button[type="submit"] {
+            width: 100%;
+            padding: 0.8em;
+            border-radius: 6px;
+            border: none;
+            background: #2354a0;
+            color: #fff;
+            font-size: 1.02rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            margin-top: 0.2em;
+        }
+
+        .error {
+            color: #e33939;
+            font-size: 0.9rem;
+            margin-top: 0.8em;
+            text-align: center;
+        }
+
+        .login-footer {
+            margin-top: 1.3em;
+            font-size: 0.85rem;
+            color: #888;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 900px) {
+            .login-layout {
+                flex-direction: column;
+            }
+            .info-card {
+                min-width: 100%;
+                max-width: 100%;
+            }
+            .login-box {
+                min-width: 100%;
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 720px) {
+            body {
+                align-items: flex-start;
+                padding: 20px 10px;
+            }
+
+            .page-wrapper {
+                max-width: 100%;
+            }
+
+            .college-header span {
+                font-size: 1.3rem;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="college-header">
+            <span>Karpagam Academy of Higher Education</span>
+            <div class="college-subtitle">College Enquiry Chatbot Login Portal</div>
+        </div>
+        <div class="login-layout">
+            <div class="info-card">
+                <div class="info-title">Welcome to the Enquiry Portal</div>
+                <div class="info-text">
+                    Use your <b>Username</b> and <b>Password</b> to sign in.
+                    After login, you can ask doubts about departments, courses,
+                    fees, hostel, transport and more in one place.
+                    <img src="{{ url_for('static', filename='Sample.png') }}" alt="Welcome Image" class="welcome-logo">
+                </div>
+            </div>
+            <div class="login-box">
+                <img src="{{ url_for('static', filename='karpagam logo1.png') }}" alt="College Logo" class="login-logo">
+
+                <div class="login-title">Student Login</div>
+                <div class="login-sub">Sign in to ask your college queries instantly.</div>
+                <form method="post" class="login-form" autocomplete="off" onsubmit="return validateForm()">
+                    <label for="reg_no"><b>USERNAME</b></label>
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="reg_no"
+                            name="username"
+                            maxlength="15"
+                            required
+                            autofocus
+                        >
+                    </div>
+                    <label for="password"><b>PASSWORD</b></label>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            maxlength="15"
+                            required
+                        >
+                        <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Toggle password visibility" id="password-toggle-btn">
+                            <svg id="eye-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    {% if error %}
+                    <div class="error">{{ error }}</div>
+                    {% endif %}
+                    <button type="submit">Login</button>
+                </form>
+                <div style="margin-top: 1em; text-align: center; font-size: 0.9rem; color: #4265ac;">
+                    Don't have an account? <a href="{{ url_for('signup') }}" style="color: #2354a0; font-weight: 600; text-decoration: none;">Sign Up</a>
+                </div>
+                <script>
+                    function togglePassword() {
+                        const passwordInput = document.getElementById('password');
+                        const eyeIcon = document.getElementById('eye-icon');
+                        
+                        if (passwordInput.type === 'password') {
+                            passwordInput.type = 'text';
+                            // Show normal eye (password visible)
+                            eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+                        } else {
+                            passwordInput.type = 'password';
+                            // Show eye with slash (password hidden)
+                            eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+                        }
+                    }
+                    function validateForm() {
+                        const username = document.getElementById('reg_no').value.trim();
+                        const password = document.getElementById('password').value.trim();
+                        
+                        if (!username || !password) {
+                            return false; // Both must be filled
+                        }
+                        
+                        if (username.length > 15 || password.length > 15) {
+                            return false; // Both must be ≤ 15
+                        }
+                        
+                        return true; // Allow login
+                    }
+                </script>
+
+                <div class="login-footer">
+                    © 2025 Karpagam Academy of Higher Education<br>
+                    For login help, contact support@kahe.edu.in
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
