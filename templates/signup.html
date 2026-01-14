@@ -12,20 +12,24 @@
         }
 
         body {
+            margin: 0;
             min-height: 100vh;
+            background: url("static/finalimg1.jpg") no-repeat center center/cover;
             font-family: Arial, sans-serif;
-            background-image: url('{{ url_for("static", filename="collegeimg.jpg") }}');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 15px;
         }
         .page-wrapper {
-            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;   
+        }
+        .center-box {
+            width: 85%;
             max-width: 1200px;
+            background: linear-gradient(135deg, #edf4ff, #e3eeff);
+            border-radius: 18px;
+            padding: 35px 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
         }
         .college-header {
             text-align: center;
@@ -49,20 +53,15 @@
         }
         .login-layout {
             display: flex;
-            flex-direction: row;
-            gap: 30px;
-            justify-content: flex-start;
-            align-items: stretch;
-            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 30px;
+            align-items: center;          /* vertically center info + card */
+            justify-content: center;      /* keep the whole block centered */
         }
         .info-card {
-            flex: 1 1 60%;
-            min-width: 450px;
-            max-width: 700px;
-            background: rgba(255, 255, 255, 0.92);
-            border-radius: 15px;
-            box-shadow: 0 2px 18px rgba(34,68,130,0.12);
-            padding: 2.5em 3em;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 30px;
         }
 
         .info-title {
@@ -83,32 +82,45 @@
         }
         
         .welcome-logo {
-            max-width: 100%;
+            max-width: 200%;
             height: auto;
             margin-top: 10px;
             display: block;
             border-radius: 8px;
         }
         .login-box {
-            flex: 1 1 35%;
-            min-width: 350px;
-            max-width: 420px;
-            background: #fff;
-            border-radius: 15px;
-            box-shadow: 0 2px 18px rgba(34,68,130,0.12);
-            padding: 2em 2.1em 1.8em 2.1em;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+           width: 360px;
+           height: 520px;   
+           background: white;
+           border-radius: 14px;
+           padding: 28px;
+           display: flex;
+           flex-direction: column;
+           justify-content: center;
+           box-sizing: border-box;
+           flex-shrink: 0;                /* keep card shape stable */
+           overflow-y: auto;
         }
-
+        .switch-link {
+           margin-top: 16px;
+           text-align: center;
+           font-size: 0.9rem;
+           color: #4265ac;
+        }
+        .switch-link a {
+           color: #2354a0;
+           font-weight: 600;
+           text-decoration: none;
+           white-space: nowrap;           /* keep "Login" on one line */
+        }
         .login-logo {
             width: 68px;
             height: 68px;
             border-radius: 12px;
             object-fit: contain;
             box-shadow: 0 2px 6px #bcc4e0;
-            margin-bottom: 0.6em;
+            display: block;
+            margin: 0 auto 0.6em;         /* center logo in the card */
         }
 
         .login-title {
@@ -239,6 +251,10 @@
             .login-layout {
                 flex-direction: column;
             }
+            .center-box {
+                width: 95%;
+                padding: 25px;
+            }
             .info-card {
                 min-width: 100%;
                 max-width: 100%;
@@ -267,6 +283,8 @@
 </head>
 <body>
     <div class="page-wrapper">
+        <div class="center-box">
+
         <div class="college-header">
             <span>Karpagam Academy of Higher Education</span>
             <div class="college-subtitle">College Enquiry Chatbot Sign Up Portal</div>
@@ -323,9 +341,10 @@
                     {% endif %}
                     <button type="submit">Create Account</button>
                 </form>
-                <div style="margin-top: 1em; text-align: center; font-size: 0.9rem; color: #4265ac;">
-                    Already have an account? <a href="{{ url_for('login') }}" style="color: #2354a0; font-weight: 600; text-decoration: none;">Login</a>
+                <div class="switch-link">Already have an account?
+                 <a href="{{ url_for('login') }}">Login</a>
                 </div>
+
                 <script>
                     function togglePassword() {
                         const passwordInput = document.getElementById('password');
@@ -362,6 +381,7 @@
                     For login help, contact support@kahe.edu.in
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </body>
